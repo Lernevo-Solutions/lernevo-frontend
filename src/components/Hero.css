@@ -1,0 +1,195 @@
+/* Hero.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+.hero-section {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  padding-top: calc(64px + 2rem); /* 64px navbar + 2rem breathing space */
+  position: relative;
+  overflow: hidden;
+  background: transparent !important;
+  scroll-margin-top: 64px;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Strict 50/50 split */
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 5%; /* padding-left: 5% as requested */
+  gap: 60px;
+  height: calc(100vh - (64px + 4rem)); /* Viewport fill minus navbar/spacing */
+  align-items: flex-start;
+}
+
+.hero-content {
+  height: 100%; /* Match height of text stack exactly to image */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Zero vertical white space - spread elements to edges */
+  align-items: flex-start; /* Strictly left-aligned */
+  max-width: 600px;
+  z-index: 10;
+}
+
+.hero-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800; /* Extra Bold */
+  font-size: 64px; /* size 64px to command the page */
+  line-height: 1.2;
+  color: #001d3d;
+  margin: 0 0 16px 0; /* 16px gap between title and pill */
+  text-align: left;
+  max-width: 550px;
+  display: block; /* Removed line-clamp to ensure split is clean */
+  animation: fadeInUp 0.8s ease-out both;
+}
+
+.hero-header-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.hero-title-highlight {
+  color: #2563eb; /* Brand blue */
+  display: block; /* Ensures it stays on the second line */
+}
+
+.hero-description {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #4A5568;
+  margin: 0;
+  max-width: 600px;
+  animation: fadeInUp 0.8s ease-out 0.3s both;
+  text-shadow: none;
+  text-decoration: none;
+}
+
+.hero-pill-button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 22px 52px;
+  border-radius: 9999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.hero-pill-button:hover {
+  background: #1d4ed8;
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(37, 99, 235, 0.3);
+}
+
+.hero-trust-line {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: #718096;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  animation: fadeInUp 0.8s ease-out 0.5s both;
+}
+
+.hero-image-container {
+  height: 100%;
+  display: flex;
+  justify-content: flex-end;
+  animation: fadeIn 1.2s ease-out both;
+}
+
+.hero-image-wrapper {
+  width: 100%;
+  height: 100%; /* Align perfectly with text stack height */
+  border-radius: 40px; /* rounded all 4 corners */
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+  position: relative;
+}
+
+.hero-image-wrapper:hover {
+  transform: scale(1.02);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hero-main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Responsive adjustments to maintain 100vh density where possible */
+@media (max-height: 850px) {
+  .hero-title {
+    font-size: 52px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .hero-title {
+    font-size: 48px;
+    max-width: 500px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-section {
+    height: auto;
+    min-height: 100vh;
+    padding-top: 100px;
+    padding-bottom: 60px;
+  }
+  .hero-container {
+    grid-template-columns: 1fr;
+    height: auto;
+    text-align: center;
+    gap: 40px;
+  }
+  .hero-content {
+    align-items: center;
+    text-align: center;
+    max-width: 100%;
+    gap: 40px; /* Fallback to gap when stack is not full height */
+    height: auto;
+  }
+  .hero-title {
+    text-align: center;
+    max-width: 100%;
+  }
+  .hero-description {
+    max-width: 100%;
+  }
+  .hero-image-container {
+    justify-content: center;
+    width: 100%;
+    height: 50vh;
+  }
+}
